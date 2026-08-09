@@ -1,0 +1,4 @@
+# Never let autocrlf rewrite checked-out files — vendored C headers and any
+# committed fixture bytes must be identical on every OS (the assembler repo
+# learned this the hard way; labelle-assembler#657).
+* -text
