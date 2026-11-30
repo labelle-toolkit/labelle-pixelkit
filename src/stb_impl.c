@@ -7,3 +7,10 @@
 
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
+
+/* The prototypes src/stb.zig declares by hand (Zig 0.17 has no @cImport).
+ * Redeclaring them here makes the C compiler reject the build if a vendored
+ * header update ever changes one of them. Keep in sync with src/stb.zig. */
+unsigned char *stbi_load_from_memory(unsigned char const *buffer, int len, int *x, int *y, int *channels_in_file, int desired_channels);
+void stbi_image_free(void *retval_from_stbi_load);
+int stbi_write_png(char const *filename, int w, int h, int comp, const void *data, int stride_in_bytes);

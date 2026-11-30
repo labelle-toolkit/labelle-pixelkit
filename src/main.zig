@@ -14,10 +14,7 @@
 const std = @import("std");
 const core = @import("pixelkit");
 
-const c = @cImport({
-    @cInclude("stb_image.h");
-    @cInclude("stb_image_write.h");
-});
+const c = @import("stb.zig");
 
 const usage =
     \\pixelkit — snap mockups onto a real pixel grid
@@ -63,7 +60,7 @@ fn cmdPixelize(alloc: std.mem.Allocator, io: std.Io, args: *std.process.Args.Ite
     while (args.next()) |arg| {
         if (std.mem.eql(u8, arg, "--size")) {
             const v = args.next() orelse fail(io, "--size needs WxH");
-            const xi = std.mem.indexOfScalar(u8, v, 'x') orelse fail(io, "--size needs WxH");
+            const xi = std.mem.findScalar(u8, v, 'x') orelse fail(io, "--size needs WxH");
             out_w = std.fmt.parseInt(usize, v[0..xi], 10) catch fail(io, "bad --size width");
             out_h = std.fmt.parseInt(usize, v[xi + 1 ..], 10) catch fail(io, "bad --size height");
         } else if (std.mem.eql(u8, arg, "-o")) {
@@ -209,7 +206,7 @@ fn writeErr(io: std.Io, msg: []const u8) void {
 }
 
 fn printOut(alloc: std.mem.Allocator, io: std.Io, comptime fmt: []const u8, fmt_args: anytype) void {
-    const msg = std.fmt.allocPrint(alloc, fmt, fmt_args) catch return;
+    const msg = alloc.print(fmt, fmt_args) catch return;
     defer alloc.free(msg);
     std.Io.File.stdout().writeStreamingAll(io, msg) catch {};
 }
@@ -223,7 +220,7 @@ fn fail(io: std.Io, msg: []const u8) noreturn {
 }
 
 fn failPath(alloc: std.mem.Allocator, io: std.Io, msg: []const u8, path: []const u8) noreturn {
-    const full = std.fmt.allocPrint(alloc, "pixelkit: {s}: {s}\n", .{ msg, path }) catch {
+    const full = alloc.print("pixelkit: {s}: {s}\n", .{ msg, path }) catch {
         writeErr(io, "pixelkit: file error\n");
         std.process.exit(1);
     };

@@ -151,8 +151,8 @@ fn impurity(src: Image, out_w: usize, out_h: usize, cell_w: f64, cell_h: f64, ox
         var cx: usize = 0;
         while (cx < out_w) : (cx += 1) {
             const r = cellRect(src, cell_w, cell_h, ox, oy, cx, cy);
-            var counts = [_]u32{0} ** 33; // 32 tracked bins + overflow slot
-            var bins = [_]u16{0} ** 32;
+            var counts: [33]u32 = @splat(0); // 32 tracked bins + overflow slot
+            var bins: [32]u16 = @splat(0);
             var n_bins: usize = 0;
             var n_px: u32 = 0;
             var y = r.y0;
@@ -188,9 +188,9 @@ fn impurity(src: Image, out_w: usize, out_h: usize, cell_w: f64, cell_h: f64, ox
 /// Majority-transparent cells are fully transparent — a cutout edge stays
 /// crisp instead of gaining a translucent fringe.
 fn cellColor(src: Image, r: CellRect) Rgba {
-    var bins = [_]u16{0} ** 32;
-    var counts = [_]u32{0} ** 32;
-    var sums = [_][4]u64{.{ 0, 0, 0, 0 }} ** 32;
+    var bins: [32]u16 = @splat(0);
+    var counts: [32]u32 = @splat(0);
+    var sums: [32][4]u64 = @splat(@splat(0));
     var n_bins: usize = 0;
 
     var y = r.y0;

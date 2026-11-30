@@ -31,7 +31,7 @@ pub fn build(b: *std.Build) void {
 
     const run_step = b.step("run", "Run the pixelkit CLI");
     const run = b.addRunArtifact(exe);
-    if (b.args) |args| run.addArgs(args);
+    run.addPassthruArgs();
     run_step.dependOn(&run.step);
 
     const test_step = b.step("test", "Run pixelkit tests");
