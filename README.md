@@ -43,7 +43,7 @@ zig build          # zig-out/bin/pixelkit
 zig build test     # pure-core tests (no I/O)
 ```
 
-Zig 0.16. PNG codec via vendored stb headers; everything algorithmic lives
+Zig 0.17.1. PNG codec via vendored stb headers; everything algorithmic lives
 in `src/core.zig` as a dependency-free module (`pixelkit`) usable without
 the CLI.
 
